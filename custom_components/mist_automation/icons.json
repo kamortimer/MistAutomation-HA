@@ -1,0 +1,19 @@
+{
+  "entity": {
+    "sensor": {
+      "energy_saved": { "default": "mdi:leaf" },
+      "money_saved": { "default": "mdi:piggy-bank" },
+      "co2_saved": { "default": "mdi:molecule-co2" },
+      "potential_energy": { "default": "mdi:lightbulb-on-outline" },
+      "potential_co2": { "default": "mdi:molecule-co2" },
+      "projected_energy": { "default": "mdi:chart-line" },
+      "projected_co2": { "default": "mdi:molecule-co2" },
+      "co2_equivalent": { "default": "mdi:tree" },
+      "wifi_clients": { "default": "mdi:account-multiple" },
+      "busiest_floor": { "default": "mdi:floor-plan" },
+      "busiest_network": { "default": "mdi:wifi" },
+      "peak_clients_today": { "default": "mdi:account-arrow-up" },
+      "price_per_kwh": { "default": "mdi:currency-gbp" }
+    }
+  }
+}

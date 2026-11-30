@@ -1,0 +1,84 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to the ROC Automation Hub",
+        "description": "Ask a Roc administrator to open Customers → API access for your customer in the hub. They can give you the customer ID and generate an API key, which is shown only once.",
+        "data": {
+          "url": "Hub address",
+          "customer_id": "Customer ID",
+          "api_key": "API key"
+        },
+        "data_description": {
+          "url": "The address of the ROC Automation Hub, starting with https://.",
+          "customer_id": "The customer's ID from Customers → API access.",
+          "api_key": "The key starting with rah_. Home Assistant only reads figures with it."
+        }
+      },
+      "reauth_confirm": {
+        "title": "New API key needed",
+        "description": "The hub at {url} no longer accepts the key for {name}. It may have been revoked. Paste a new key for the same customer.",
+        "data": {
+          "api_key": "API key"
+        }
+      },
+      "reconfigure": {
+        "title": "Change hub connection",
+        "description": "Change the hub address or API key for {name}.",
+        "data": {
+          "url": "Hub address",
+          "api_key": "API key"
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Enter an https:// address with no path.",
+      "invalid_customer_id": "The customer ID should look like 3f1c6a2e-8b4d-4c1e-9f2a-1b2c3d4e5f60.",
+      "invalid_api_key": "The API key should start with rah_ followed by 43 characters.",
+      "invalid_auth": "The hub didn't accept this customer ID and API key.",
+      "rate_limited": "The hub is limiting requests. Wait a minute and try again.",
+      "cannot_connect": "Couldn't get figures from the hub.",
+      "unsupported_version": "The hub answered with an API version this integration doesn't know. Update the integration.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This customer is already set up.",
+      "reauth_successful": "The new key works.",
+      "reconfigure_successful": "The connection was updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "data": {
+          "scan_interval": "Update interval"
+        },
+        "data_description": {
+          "scan_interval": "How often to read the hub. The hub asks for every 5 minutes (300 s) and never more than once a minute."
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "energy_used": { "name": "Energy used (7 days)" },
+      "energy_cost": { "name": "Energy cost (7 days)" },
+      "energy_saved": { "name": "Energy saved (7 days)" },
+      "money_saved": { "name": "Money saved (7 days)" },
+      "co2_saved": { "name": "CO₂ saved (7 days)" },
+      "potential_energy": { "name": "Potential energy savings (7 days)" },
+      "potential_cost": { "name": "Potential money savings (7 days)" },
+      "potential_co2": { "name": "Potential CO₂ savings (7 days)" },
+      "projected_energy": { "name": "Projected monthly energy" },
+      "projected_cost": { "name": "Projected monthly cost" },
+      "projected_co2": { "name": "Projected monthly CO₂" },
+      "co2_equivalent": { "name": "CO₂ equivalent" },
+      "wifi_clients": { "name": "Wi-Fi clients" },
+      "busiest_floor": { "name": "Busiest floor" },
+      "busiest_network": { "name": "Busiest network" },
+      "peak_clients_today": { "name": "Peak Wi-Fi clients today" },
+      "price_per_kwh": { "name": "Energy price" },
+      "figures_updated": { "name": "Figures updated" }
+    }
+  }
+}

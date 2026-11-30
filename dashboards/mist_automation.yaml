@@ -1,0 +1,126 @@
+# Mist Automation dashboard for Home Assistant.
+#
+# Shows the figures the Mist Automation integration reads from the ROC Automation Hub
+# (GET /api/public/v1/customers/{customerId}/dashboard). Uses only built-in cards.
+#
+# To use it: Settings → Dashboards → Add dashboard → "New dashboard from scratch",
+# open it, ⋮ → Edit dashboard → ⋮ → Raw configuration editor, and paste this file.
+# If you added more than one customer, the second one's sensors end in _2, _3, …
+title: Mist Automation
+views:
+  - title: Overview
+    path: mist-automation
+    icon: mdi:access-point-network
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: heading
+            heading: Savings (last 7 days)
+            icon: mdi:leaf
+          - type: tile
+            entity: sensor.mist_automation_energy_saved
+          - type: tile
+            entity: sensor.mist_automation_money_saved
+          - type: tile
+            entity: sensor.mist_automation_co2_saved
+          - type: tile
+            entity: sensor.mist_automation_co2_equivalent
+          - type: markdown
+            content: |-
+              {% set eq = states.sensor.mist_automation_co2_equivalent %}
+              {% if eq and eq.state not in ['unknown', 'unavailable'] %}
+              That's about **{{ eq.state | float(0) | round(2) }} {{ eq.attributes.label | lower }}**
+              worth of CO₂.
+              {% endif %}
+              {% if not state_attr('sensor.mist_automation_energy_saved', 'has_baseline') %}
+              Savings can't be measured against a baseline yet.
+              {% endif %}
+          - type: heading
+            heading: Potential savings (estimate)
+            icon: mdi:lightbulb-on-outline
+          - type: tile
+            entity: sensor.mist_automation_potential_energy
+          - type: tile
+            entity: sensor.mist_automation_potential_cost
+          - type: tile
+            entity: sensor.mist_automation_potential_co2
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Power (last 7 days)
+            icon: mdi:flash
+          - type: tile
+            entity: sensor.mist_automation_energy_used
+          - type: tile
+            entity: sensor.mist_automation_energy_cost
+          - type: heading
+            heading: Projected this month
+            icon: mdi:chart-line
+          - type: tile
+            entity: sensor.mist_automation_projected_energy
+          - type: tile
+            entity: sensor.mist_automation_projected_cost
+          - type: tile
+            entity: sensor.mist_automation_projected_co2
+          - type: statistics-graph
+            title: Energy used and saved
+            chart_type: line
+            period: day
+            days_to_show: 30
+            stat_types:
+              - state
+            entities:
+              - entity: sensor.mist_automation_energy_used
+                name: Used
+              - entity: sensor.mist_automation_energy_saved
+                name: Saved
+            grid_options:
+              columns: full
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Wi-Fi
+            icon: mdi:wifi
+          - type: tile
+            entity: sensor.mist_automation_wifi_clients
+          - type: tile
+            entity: sensor.mist_automation_peak_clients_today
+          - type: tile
+            entity: sensor.mist_automation_busiest_floor
+          - type: tile
+            entity: sensor.mist_automation_busiest_network
+          - type: markdown
+            title: Clients per floor
+            content: |-
+              {% set floors = state_attr('sensor.mist_automation_wifi_clients', 'floors') or [] %}
+              {% if floors %}
+              | Floor | Clients |
+              |:--|--:|
+              {% for f in floors | sort(attribute='clients', reverse=true) -%}
+              | {{ f.name or 'Unnamed floor' }} | {{ f.clients }} |
+              {% endfor %}
+              {% else %}
+              No Wi-Fi count yet.
+              {% endif %}
+              {% set counted = state_attr('sensor.mist_automation_wifi_clients', 'counted_at') %}
+              {% if counted %}<br>Counted {{ relative_time(as_datetime(counted)) }} ago.{% endif %}
+            grid_options:
+              columns: full
+          - type: history-graph
+            title: Wi-Fi clients
+            hours_to_show: 168
+            entities:
+              - entity: sensor.mist_automation_wifi_clients
+              - entity: sensor.mist_automation_peak_clients_today
+            grid_options:
+              columns: full
+          - type: entities
+            title: Hub
+            state_color: false
+            entities:
+              - entity: sensor.mist_automation_price_per_kwh
+              - entity: sensor.mist_automation_figures_updated
